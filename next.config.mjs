@@ -32,7 +32,10 @@ const nextConfig = {
       { source: '/products/hoc-bo-thu', destination: '/products/hoc-bo-thu/index.html' },
       { source: '/products/hoc-bo-thu/', destination: '/products/hoc-bo-thu/index.html' },
       { source: '/products/owner-copilot', destination: '/products/owner-copilot/index.html' },
-      { source: '/products/owner-copilot/', destination: '/products/owner-copilot/index.html' }
+      { source: '/products/owner-copilot/', destination: '/products/owner-copilot/index.html' },
+      { source: '/products/nihongo-flash', destination: 'https://nihongo-flash-five.vercel.app/products/nihongo-flash' },
+      { source: '/products/nihongo-flash/', destination: 'https://nihongo-flash-five.vercel.app/products/nihongo-flash/' },
+      { source: '/products/nihongo-flash/:path*', destination: 'https://nihongo-flash-five.vercel.app/products/nihongo-flash/:path*' }
     ];
   }
 };
