@@ -127,6 +127,6 @@ export const config = {
     '/products/nihongo',
     '/products/hoc-bo-thu',
     '/products/owner-copilot',
-    '/((?!_next|api|products/nihongo|products/hoc-bo-thu|products/owner-copilot|.*\\..*).*)'
+    '/((?!_next|api|products/nihongo|products/hoc-bo-thu|products/owner-copilot|products/ipa-for-kids|.*\\..*).*)'
   ]
 };

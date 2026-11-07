@@ -35,7 +35,10 @@ const nextConfig = {
       { source: '/products/owner-copilot/', destination: '/products/owner-copilot/index.html' },
       { source: '/products/nihongo-flash', destination: 'https://nihongo-flash-five.vercel.app/' },
       { source: '/products/nihongo-flash/', destination: 'https://nihongo-flash-five.vercel.app/' },
-      { source: '/products/nihongo-flash/:path*', destination: 'https://nihongo-flash-five.vercel.app/products/nihongo-flash/:path*' }
+      { source: '/products/nihongo-flash/:path*', destination: 'https://nihongo-flash-five.vercel.app/products/nihongo-flash/:path*' },
+      // IPA Kids Galaxy (Vite app, build with base '/products/ipa-for-kids/') on its own Vercel project
+      { source: '/products/ipa-for-kids', destination: 'https://ipa-for-kids.vercel.app/products/ipa-for-kids' },
+      { source: '/products/ipa-for-kids/:path*', destination: 'https://ipa-for-kids.vercel.app/products/ipa-for-kids/:path*' }
     ];
   }
 };
