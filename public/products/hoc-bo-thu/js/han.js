@@ -8,7 +8,9 @@
   const C = window.HAN_CHARS || [], W = window.HAN_WORDS || [];
   const COUNTS = [5, 10, 20, 30, 50, 100, 150];
 
+  W.sort((a, b) => (a.bai - b.bai) || ((a.the || 0) - (b.the || 0)));
   const items = kind => kind === 'chu' ? C : W;
+  const tag = x => baiLabel(x.bai) + (x.the ? ' · Thẻ ' + x.the : '');
   const keyOf = (kind, x) => kind === 'chu' ? x.k : x.w;
   const charBy = k => C.find(c => c.k === k);
   const wordBy = w => W.find(x => x.w === w);
@@ -60,7 +62,7 @@
       list.forEach(x => grid.appendChild(el('div', {
         class: 'rcard', onclick: () => { location.hash = '#/' + kind + '/' + encodeURIComponent(keyOf(kind, x)); }
       }, [
-        el('span', { class: 'no', text: baiLabel(x.bai) }),
+        el('span', { class: 'no', text: tag(x) }),
         el('div', { class: 'g han', text: keyOf(kind, x) }),
         el('div', { class: 'hv', text: x.hv }),
         el('div', { class: 'mn', text: x.vi })
@@ -182,7 +184,7 @@
           el('div', { class: 'hvbig', text: x.hv }),
           el('div', { class: 'on-big', text: x.yomi }),
           el('div', { class: 'row', style: 'margin-top:6px' }, [
-            el('span', { class: 'badge', text: baiLabel(x.bai) }),
+            el('span', { class: 'badge', text: tag(x) }),
             x.lv ? el('span', { class: 'badge', text: x.lv, title: 'Mức độ ước lượng' }) : null
           ])
         ])
