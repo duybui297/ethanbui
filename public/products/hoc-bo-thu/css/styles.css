@@ -184,3 +184,29 @@ h2{font-size:17px;margin:0 0 10px}
   .brand-txt small{display:none}
   .topbar-in{gap:10px}
 }
+
+/* ---------- chữ Hán / từ Hán (thêm 11/2026) ---------- */
+.subnav{display:flex;gap:4px;margin:18px 0 4px;flex-wrap:wrap}
+.subnav a{padding:6px 12px;border-radius:999px;font-size:13.5px;color:var(--ink-2);border:1px solid var(--line)}
+.subnav a:hover{color:var(--ink);border-color:var(--accent)}
+.subnav a.on{background:var(--panel-2);color:var(--ink);border-color:var(--accent);font-weight:600}
+.grid-w{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.bigword{font-size:72px;letter-spacing:0}
+.on-big{color:var(--accent);font-size:17px}
+.parts{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:10px}
+.part{flex:1;min-width:110px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
+a.part:hover{border-color:var(--accent)}
+.part .pk{font-size:34px;line-height:1.1}
+.part .pn{font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:13px}
+.part .pv{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.plus{align-self:center;color:var(--ink-2);font-size:18px}
+.badge.linked{border-color:var(--warm);color:inherit;text-decoration:none}
+.ex .kw{font-size:28px;width:72px;color:inherit;text-decoration:none}
+a.kw:hover{color:var(--accent)}
+.ex.sent .jp{font-size:19px;line-height:1.5}
+.ex.sent .jp .hl{color:var(--warm)}
+.ex.sent .on{color:var(--accent);font-size:13px;margin-top:2px}
+.ex.sent .vi{color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.q .han-in{font-family:var(--han);font-size:22px;text-align:center}
+@media (max-width:640px){ .bigword{font-size:52px} }
