@@ -434,7 +434,7 @@ window.HAN_CHARS.push(
   vi: "cơ sở, toà nhà lớn có tường bao (viện, trường, chùa)",
   on: "イン", kun: "—",
   cauTao: [
-    { k: "阝", ten: "Phụ", vai: "bộ chính — gò đất, tường thành (阝 bên trái = 阜)" },
+    { k: "⻖", ten: "Phụ", vai: "bộ chính — gò đất, tường thành (阝 bên trái = 阜)" },
     { k: "完", ten: "Hoàn", vai: "trọn vẹn — vừa gợi nghĩa khép kín vừa gợi âm" }
   ],
   cachNho: "Bức tường đất 阝 bao trọn 完 quanh một khu nhà — một khuôn viên có tường bao là 'viện'.",

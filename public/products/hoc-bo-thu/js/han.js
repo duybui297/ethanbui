@@ -8,14 +8,19 @@
   const C = window.HAN_CHARS || [], W = window.HAN_WORDS || [];
   const COUNTS = [5, 10, 20, 30, 50, 100, 150];
 
-  W.sort((a, b) => (a.bai - b.bai) || ((a.the || 0) - (b.the || 0)));
   const items = kind => kind === 'chu' ? C : W;
   const tag = x => baiLabel(x.bai) + (x.the ? ' · Thẻ ' + x.the : '');
   const keyOf = (kind, x) => kind === 'chu' ? x.k : x.w;
   const charBy = k => C.find(c => c.k === k);
   const wordBy = w => W.find(x => x.w === w);
-  const baiLabel = b => b === 0 ? 'Bài mẫu' : 'Bài ' + b;
-  const baiList = kind => [...new Set(items(kind).map(x => x.bai))].sort((a, b) => a - b);
+  /* bai: số = bài theo giáo trình ("Bài 1"); chuỗi = bài tự học ("Random 1"), xếp sau */
+  const baiLabel = b => typeof b === 'number' ? (b === 0 ? 'Bài mẫu' : 'Bài ' + b) : b;
+  const baiCmp = (a, b) => (typeof a === 'number') !== (typeof b === 'number')
+    ? (typeof a === 'number' ? -1 : 1)
+    : (typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'vi', { numeric: true }));
+  const baiList = kind => [...new Set(items(kind).map(x => x.bai))].sort(baiCmp);
+  C.sort((a, b) => baiCmp(a.bai, b.bai));  // sort ổn định: trong 1 bài giữ thứ tự file
+  W.sort((a, b) => baiCmp(a.bai, b.bai) || ((a.the || 0) - (b.the || 0)));
   const readings = x => [x.hv].concat(x.alt || []);
   const NAME = { chu: 'chữ Hán', tu: 'từ Hán' };
 
@@ -305,7 +310,7 @@
         const on = S.bai.includes(b);
         bChips.appendChild(el('button', { class: 'chip' + (on ? ' on' : ''),
           text: `${baiLabel(b)} (${byBai(full, [b]).length})`,
-          onclick: () => { S.bai = on ? S.bai.filter(x => x !== b) : S.bai.concat(b).sort((a, c) => a - c); A.save(); paint(); start(null); } }));
+          onclick: () => { S.bai = on ? S.bai.filter(x => x !== b) : S.bai.concat(b).sort(baiCmp); A.save(); paint(); start(null); } }));
       });
       const valid = countsFor(pool.length), eff = valid.includes(S.count) ? S.count : 'all';
       cChips.innerHTML = '';
