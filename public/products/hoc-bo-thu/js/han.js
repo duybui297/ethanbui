@@ -23,6 +23,8 @@
   W.sort((a, b) => baiCmp(a.bai, b.bai) || ((a.the || 0) - (b.the || 0)));
   const readings = x => [x.hv].concat(x.alt || []);
   const NAME = { chu: 'chữ Hán', tu: 'từ Hán' };
+  const isKanji = ch => /[\u3400-\u9fff\u3005]/.test(ch);
+  const hasKana = s => /[\u3040-\u30ff]/.test(s);
 
   function hanLink(ch) {
     /* chữ Hán -> bài chữ (nếu có) hoặc bài bộ thủ (nếu là bộ thủ) */
@@ -200,7 +202,7 @@
     const c2 = el('div', {});
     c2.appendChild(el('h2', { text: 'Từng chữ' }));
     const parts = el('div', { class: 'parts' });
-    [...x.w].forEach((ch, i) => {
+    [...x.w].filter(isKanji).forEach((ch, i) => {
       if (i) parts.appendChild(el('span', { class: 'plus', text: '+' }));
       const c = charBy(ch), extra = (x.chuThem || {})[ch];
       const href = hanLink(ch);
@@ -342,6 +344,7 @@
       } else {
         body.appendChild(el('div', { class: 'prompt-hv', text: x.hv }));
         body.appendChild(el('div', { class: 'vi muted', style: 'font-size:12.5px;margin-top:-4px', text: x.vi }));
+        if (kind === 'tu' && hasKana(x.w)) body.appendChild(el('div', { class: 'muted', style: 'font-size:11.5px', text: '(viết cả phần kana đi kèm)' }));
         inp = el('input', { type: 'text', class: 'han-in', autocomplete: 'off', spellcheck: 'false',
           placeholder: kind === 'tu' ? 'viết từ…' : 'viết chữ…' });
       }
