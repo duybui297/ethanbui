@@ -88,6 +88,7 @@
     "filterAll": "All",
     "loadMore": "Load more",
     "empty": "No articles yet.",
+    "tabEmpty": "Coming soon.",
     "minRead": "{minutes} min read",
     "publishedOn": "Published {date}",
     "by": "by"

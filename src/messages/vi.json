@@ -88,6 +88,7 @@
     "filterAll": "Tất cả",
     "loadMore": "Xem thêm",
     "empty": "Chưa có bài viết nào.",
+    "tabEmpty": "Sắp có bài.",
     "minRead": "{minutes} phút đọc",
     "publishedOn": "Đăng {date}",
     "by": "bởi"
