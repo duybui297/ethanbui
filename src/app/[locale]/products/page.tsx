@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { SubscribeBlock } from '@/components/site/subscribe-block';
-import { Bot, BookOpen, FileText, GraduationCap, Languages, LineChart, Sparkles, Rocket, ArrowUpRight } from 'lucide-react';
+import { BookOpen, GraduationCap, Languages, LineChart, Sparkles, Rocket, ArrowUpRight } from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -18,7 +18,7 @@ export async function generateMetadata({
 /* ── Product data (hardcoded) ── */
 type Product = {
   id: string;
-  icon: 'bot' | 'bookOpen' | 'fileText' | 'graduationCap' | 'languages' | 'lineChart';
+  icon: 'bookOpen' | 'graduationCap' | 'languages' | 'lineChart';
   status: 'live' | 'upcoming';
   badgeKey?: string; // translation key for the badge (live products)
   badge?: string; // literal badge text (upcoming products)
@@ -67,32 +67,8 @@ const liveProducts: Product[] = [
   }
 ];
 
-/* Part 2 — products still on the way (unchanged) */
-const upcomingProducts: Product[] = [
-  {
-    id: 'ai-chatbot',
-    icon: 'bot',
-    status: 'upcoming',
-    badge: 'COMING APRIL 2026',
-    titleKey: 'product1Title',
-    descKey: 'product1Desc',
-    url: 'https://aicorelabs.net/products'
-  },
-  {
-    id: 'ai-translator',
-    icon: 'fileText',
-    status: 'upcoming',
-    badge: 'COMING APRIL 2026',
-    titleKey: 'product2Title',
-    descKey: 'product2Desc',
-    url: 'https://aicorelabs.net/products'
-  }
-];
-
 const iconMap = {
-  bot: Bot,
   bookOpen: BookOpen,
-  fileText: FileText,
   graduationCap: GraduationCap,
   languages: Languages,
   lineChart: LineChart
@@ -202,18 +178,6 @@ export default async function ProductsPage({
         </h2>
         <div className="grid gap-6 md:grid-cols-2">
           {liveProducts.map((product) => (
-            <ProductCard key={product.id} product={product} t={t} />
-          ))}
-        </div>
-      </section>
-
-      {/* Part 2 — Upcoming products */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-20 lg:px-10">
-        <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-text-3">
-          {t('upcomingSectionTitle')}
-        </h2>
-        <div className="grid gap-6 md:grid-cols-2">
-          {upcomingProducts.map((product) => (
             <ProductCard key={product.id} product={product} t={t} />
           ))}
         </div>

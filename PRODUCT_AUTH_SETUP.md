@@ -93,5 +93,3 @@ Login UI, OAuth callback, and subscriber tracking are shared automatically — n
 other changes needed.
 
 > Note on scope: only products that live in **this** repo can be gated here.
-> The product cards pointing to `aicorelabs.net` are a separate codebase; the
-> same pattern can be ported there, but not wired from this project.
