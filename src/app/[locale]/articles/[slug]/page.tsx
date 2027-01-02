@@ -158,7 +158,7 @@ export default async function ArticlePage({
           <img
             src={article.og_image_url}
             alt={article.title}
-            className="aspect-[2/1] w-full rounded-[var(--radius-lg)] border border-border object-cover md:aspect-[21/9]"
+            className="aspect-[16/9] w-full rounded-[var(--radius-lg)] border border-border object-cover"
           />
         </div>
       )}
