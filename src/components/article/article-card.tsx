@@ -5,15 +5,20 @@ import { Card } from '@/components/ui/card';
 import { formatDate } from '@/lib/utils';
 import type { ArticleListItem } from '@/lib/articles';
 import type { Locale } from '@/lib/supabase/types';
+import { TOPICS, topicFor, seriesFor } from '@/lib/reading-paths';
 
 export function ArticleCard({ article, locale }: { article: ArticleListItem; locale: Locale }) {
   const t = useTranslations('articles');
-  const category = article.categories[0];
-  const categoryName = category
-    ? locale === 'vi'
-      ? category.name_vi
-      : category.name_en
-    : null;
+  // Label the card by reader topic (or series part), not the raw category.
+  const series = seriesFor(article.slug, locale);
+  const topic = TOPICS.find((x) => x.slug === topicFor(article));
+  const categoryName = series
+    ? `ADLC ${series.index + 1}/${series.total}`
+    : topic
+      ? locale === 'vi'
+        ? topic.name_vi
+        : topic.name_en
+      : null;
 
   // Every card shows a cover. Prefer a real uploaded image; otherwise fall back
   // to the generated /api/og cover, which renders a distinct visual concept per
@@ -41,7 +46,7 @@ export function ArticleCard({ article, locale }: { article: ArticleListItem; loc
               </span>
             )}
           </div>
-          <h3 className="text-lg font-semibold leading-snug tracking-tight text-text-1 line-clamp-2 group-hover:text-accent-500">
+          <h3 className="text-lg font-semibold leading-snug tracking-tight text-text-1 group-hover:text-accent-500">
             {article.title}
           </h3>
           {article.excerpt && (

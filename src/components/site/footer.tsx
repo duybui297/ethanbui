@@ -15,14 +15,15 @@ export function Footer() {
         </div>
 
         <FooterColumn title={t('site.explore')}>
+          <FooterLink href="/start">{t('nav.start')}</FooterLink>
           <FooterLink href="/about">{t('nav.about')}</FooterLink>
-          <FooterLink href="/articles">{t('nav.articles')}</FooterLink>
           <FooterLink href="/products">{t('nav.products')}</FooterLink>
+          <FooterLink href="/contact">{t('nav.contact')}</FooterLink>
         </FooterColumn>
 
         <FooterColumn title={t('site.read')}>
           <FooterLink href="/articles">{t('nav.articles')}</FooterLink>
-          <FooterLink href="/contact">{t('site.newsletter')}</FooterLink>
+          <FooterLink href="/#newsletter">{t('site.newsletter')}</FooterLink>
         </FooterColumn>
 
         <FooterColumn title={t('site.legal')}>

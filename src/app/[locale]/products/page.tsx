@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { SubscribeBlock } from '@/components/site/subscribe-block';
-import { BookOpen, GraduationCap, Languages, LineChart, Sparkles, Rocket, ArrowUpRight } from 'lucide-react';
+import { BookOpen, Calculator, GraduationCap, Languages, LineChart, Sparkles, Rocket, ArrowUpRight } from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -18,7 +18,7 @@ export async function generateMetadata({
 /* ── Product data (hardcoded) ── */
 type Product = {
   id: string;
-  icon: 'bookOpen' | 'graduationCap' | 'languages' | 'lineChart';
+  icon: 'bookOpen' | 'graduationCap' | 'languages' | 'lineChart' | 'calculator';
   status: 'live' | 'upcoming';
   badgeKey?: string; // translation key for the badge (live products)
   badge?: string; // literal badge text (upcoming products)
@@ -29,6 +29,15 @@ type Product = {
 
 /* Part 1 — products that have gone live */
 const liveProducts: Product[] = [
+  {
+    id: 'ai-cost-calculator',
+    icon: 'calculator',
+    status: 'live',
+    badgeKey: 'freeBadge',
+    titleKey: 'calcTitle',
+    descKey: 'calcDesc',
+    url: '/products/ai-cost-calculator'
+  },
   {
     id: 'nihongo',
     icon: 'graduationCap',
@@ -71,7 +80,8 @@ const iconMap = {
   bookOpen: BookOpen,
   graduationCap: GraduationCap,
   languages: Languages,
-  lineChart: LineChart
+  lineChart: LineChart,
+  calculator: Calculator
 } as const;
 
 function ProductCard({

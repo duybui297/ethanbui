@@ -145,6 +145,21 @@
     border: 1px solid var(--color-border);
     @apply rounded px-1.5 py-0.5 text-[14px] font-medium;
   }
+  /* A blockquote that opens a post is its "read in 30 seconds" summary box. */
+  .prose-article > blockquote:first-child {
+    margin: 0 0 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-left-width: 1px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-subtle);
+    font-style: normal;
+    quotes: none;
+  }
+  .prose-article > blockquote:first-child p::before,
+  .prose-article > blockquote:first-child p::after {
+    content: none;
+  }
   .prose-article :where(a) {
     overflow-wrap: anywhere;
     color: var(--color-accent-500);

@@ -10,7 +10,10 @@ import { SubscribeBlock } from '@/components/site/subscribe-block';
 import { CommentSection } from '@/components/article/comment-section';
 import { ShareBar } from '@/components/article/share-bar';
 import { SetAlternateLinks } from '@/components/site/alternate-link-context';
-import { getArticleBySlug, getRelatedArticles, getTranslationSlugForArticle } from '@/lib/articles';
+import { getArticleBySlug, getTranslationSlugForArticle, listPublishedArticles } from '@/lib/articles';
+import { ReadingProgress } from '@/components/article/reading-progress';
+import { ArticlePoll } from '@/components/article/article-poll';
+import { seriesFor, topicFor } from '@/lib/reading-paths';
 import { formatDate, absoluteUrl } from '@/lib/utils';
 import type { Locale } from '@/lib/supabase/types';
 import { locales } from '@/lib/i18n/config';
@@ -61,12 +64,34 @@ export default async function ArticlePage({
   // They all depend only on `article`, so there's no reason to await them
   // sequentially — doing so was a big part of the navigation lag.
   const otherLocales = locales.filter((l) => l !== locale);
-  const [related, translatedSlugs] = await Promise.all([
-    getRelatedArticles(locale as Locale, article.id, 3),
+  const [allArticles, translatedSlugs] = await Promise.all([
+    listPublishedArticles(locale as Locale),
     Promise.all(
       otherLocales.map((l) => getTranslationSlugForArticle(article, l as Locale))
     )
   ]);
+
+  // Series position (if this post is part of one) and related posts:
+  // same reader topic first, newest first, then fill with the newest posts.
+  const loc = locale as Locale;
+  const series = seriesFor(article.slug, loc);
+  const bySlug = new Map(allArticles.map((a) => [a.slug, a]));
+  const prevPart = series && series.index > 0 ? bySlug.get(series.slugs[series.index - 1]) : undefined;
+  const nextPart =
+    series && series.index < series.total - 1 ? bySlug.get(series.slugs[series.index + 1]) : undefined;
+  const self = bySlug.get(article.slug);
+  const myTopic = self ? topicFor(self) : null;
+  const newest = [...allArticles]
+    .filter((a) => a.slug !== article.slug && a.slug !== nextPart?.slug)
+    .sort(
+      (a, b) =>
+        (b.published_at ? Date.parse(b.published_at) : 0) -
+        (a.published_at ? Date.parse(a.published_at) : 0)
+    );
+  const related = [
+    ...newest.filter((a) => topicFor(a) === myTopic),
+    ...newest.filter((a) => topicFor(a) !== myTopic)
+  ].slice(0, 3);
 
   // Build alternate locale links for the LangSwitcher
   const alternateLinks: Partial<Record<string, string>> = {
@@ -80,6 +105,7 @@ export default async function ArticlePage({
   return (
     <>
       <SetAlternateLinks links={alternateLinks} />
+      <ReadingProgress slug={article.slug} locale={locale} />
       <article className="mx-auto max-w-[1200px] px-6 pb-24 pt-12 lg:px-10 lg:pt-20">
       <header className="mx-auto max-w-[820px]">
         <div className="mb-4 flex items-center gap-3 text-xs text-text-3">
@@ -99,15 +125,40 @@ export default async function ArticlePage({
         {article.excerpt && (
           <p className="mt-5 text-xl leading-relaxed text-text-2">{article.excerpt}</p>
         )}
+        <div className="mt-6 flex items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/avatar-480.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
+          <p className="text-sm text-text-2">
+            <Link href="/about" className="font-medium text-text-1 hover:text-accent-500">
+              {t('site.ownerName')}
+            </Link>
+          </p>
+        </div>
+        {series && (
+          <div className="mt-6 rounded-[var(--radius-md)] border border-border bg-bg-subtle p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-500">
+              {t('article.seriesLabel', { n: series.index + 1, total: series.total })}
+            </p>
+            <p className="mt-1 text-sm font-medium text-text-1">{series.name}</p>
+            <div className="mt-3 flex gap-1.5" aria-hidden="true">
+              {series.slugs.map((sl, i) => (
+                <span
+                  key={sl}
+                  className={i <= series.index ? 'h-1.5 flex-1 rounded-full bg-accent-500' : 'h-1.5 flex-1 rounded-full bg-border'}
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </header>
 
       {article.og_image_url && (
-        <div className="mx-auto mt-10 max-w-[1000px]">
+        <div className="mx-auto mt-8 max-w-[820px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={article.og_image_url}
             alt={article.title}
-            className="aspect-[16/9] w-full rounded-[var(--radius-lg)] border border-border object-cover"
+            className="aspect-[2/1] w-full rounded-[var(--radius-lg)] border border-border object-cover md:aspect-[21/9]"
           />
         </div>
       )}
@@ -125,7 +176,9 @@ export default async function ArticlePage({
         </aside>
 
         <div className="min-w-0">
-          <MarkdownBody source={article.body_md} />
+          <div id="article-body">
+            <MarkdownBody source={article.body_md} />
+          </div>
 
           {/* Share bar — inline for mobile, hidden on desktop (shown in sidebar) */}
           <div className="lg:hidden">
@@ -136,26 +189,56 @@ export default async function ArticlePage({
             />
           </div>
 
-          <div className="mt-16">
+          {nextPart && (
+            <Link
+              href={`/articles/${nextPart.slug}`}
+              className="mt-12 block rounded-[var(--radius-lg)] border border-accent-500 bg-accent-50 p-6 transition-colors hover:bg-accent-500/10"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wider text-accent-500">
+                {t('article.seriesNext')} · {series!.index + 2}/{series!.total}
+              </span>
+              <span className="mt-2 block text-xl font-semibold leading-snug text-text-1">{nextPart.title}</span>
+            </Link>
+          )}
+          {prevPart && (
+            <p className="mt-3 text-sm">
+              <Link href={`/articles/${prevPart.slug}`} className="text-text-2 hover:text-accent-500">
+                ← {t('article.seriesPrev')}: {prevPart.title}
+              </Link>
+            </p>
+          )}
+
+          <ArticlePoll slug={article.slug} locale={locale} />
+
+          {related.length > 0 && (
+            <section className="mt-12">
+              <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-text-3">
+                {t('article.relatedTitle')}
+              </h2>
+              <div className="flex flex-col gap-4">
+                {related.map((a) => (
+                  <ArticleCard key={a.id} article={a} locale={loc} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          <div className="mt-12 flex items-start gap-4 rounded-[var(--radius-lg)] border border-border p-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/avatar-480.jpg" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+            <div>
+              <p className="font-semibold text-text-1">{t('article.authorName')}</p>
+              <p className="mt-1 text-sm leading-relaxed text-text-2">{t('article.authorBio')}</p>
+            </div>
+          </div>
+
+          <div className="mt-6">
             <SubscribeBlock variant="card" />
           </div>
 
           <CommentSection articleId={article.id} />
         </div>
       </div>
-
-      {related.length > 0 && (
-        <section className="mx-auto mt-20 max-w-[1100px]">
-          <h2 className="mb-6 text-xs font-semibold uppercase tracking-wider text-text-3">
-            {t('article.relatedTitle')}
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {related.map((a) => (
-              <ArticleCard key={a.id} article={a} locale={locale as Locale} />
-            ))}
-          </div>
-        </section>
-      )}
 
       <p className="mt-16 text-center">
         <Link

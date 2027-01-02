@@ -25,10 +25,10 @@ export function Header() {
   React.useEffect(() => setOpen(false), [pathname]);
 
   const nav = [
-    { href: '/about', label: t('nav.about') },
+    { href: '/start', label: t('nav.start') },
     { href: '/articles', label: t('nav.articles') },
     { href: '/products', label: t('nav.products') },
-    { href: '/contact', label: t('nav.contact') }
+    { href: '/about', label: t('nav.about') }
   ] as const;
 
   const isActive = (href: string) =>
@@ -93,7 +93,7 @@ export function Header() {
           <LangSwitcher label={t('site.switchLanguage')} />
           <ThemeToggle label={t('site.switchTheme')} />
           <Button asChild size="sm">
-            <Link href="/contact">{t('nav.subscribe')}</Link>
+            <Link href="/#newsletter">{t('nav.subscribe')}</Link>
           </Button>
         </div>
 
@@ -132,7 +132,7 @@ export function Header() {
           </div>
           <div className="mt-4">
             <Button asChild className="w-full">
-              <Link href="/contact">{t('nav.contact')}</Link>
+              <Link href="/#newsletter">{t('nav.subscribe')}</Link>
             </Button>
           </div>
         </div>
