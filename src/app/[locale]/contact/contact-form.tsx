@@ -14,7 +14,7 @@ type Intent = 'workshop' | 'speaking' | 'advisory' | 'podcast' | 'other';
 export function ContactForm() {
   const t = useTranslations('contact');
   const locale = useLocale();
-  const [intent, setIntent] = React.useState<Intent>('workshop');
+  const [intent, setIntent] = React.useState<Intent>('speaking');
   const [loading, setLoading] = React.useState(false);
   const [done, setDone] = React.useState(false);
 
@@ -66,7 +66,6 @@ export function ContactForm() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="workshop">{t('intentWorkshop')}</SelectItem>
             <SelectItem value="speaking">{t('intentSpeaking')}</SelectItem>
             <SelectItem value="advisory">{t('intentAdvisory')}</SelectItem>
             <SelectItem value="podcast">{t('intentPodcast')}</SelectItem>
