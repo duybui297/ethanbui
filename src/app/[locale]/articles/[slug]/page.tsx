@@ -124,7 +124,7 @@ export default async function ArticlePage({
           </div>
         </aside>
 
-        <div>
+        <div className="min-w-0">
           <MarkdownBody source={article.body_md} />
 
           {/* Share bar — inline for mobile, hidden on desktop (shown in sidebar) */}
@@ -136,14 +136,8 @@ export default async function ArticlePage({
             />
           </div>
 
-          <div className="mt-16 rounded-[var(--radius-lg)] border border-border bg-bg-subtle p-6">
-            <h2 className="text-base font-semibold text-text-1">
-              {t('article.subscribeInlineTitle')}
-            </h2>
-            <p className="mt-1 text-sm text-text-2">{t('article.subscribeInlineBody')}</p>
-            <div className="mt-4">
-              <SubscribeBlock variant="inline" />
-            </div>
+          <div className="mt-16">
+            <SubscribeBlock variant="card" />
           </div>
 
           <CommentSection articleId={article.id} />

@@ -134,6 +134,8 @@
     @apply text-[17px] leading-[1.6];
   }
   .prose-article :where(pre) {
+    max-width: 100%;
+    overflow-x: auto;
     background-color: var(--color-bg-muted);
     border: 1px solid var(--color-border);
     @apply rounded-[var(--radius-md)] p-4 text-[14px];
@@ -144,6 +146,7 @@
     @apply rounded px-1.5 py-0.5 text-[14px] font-medium;
   }
   .prose-article :where(a) {
+    overflow-wrap: anywhere;
     color: var(--color-accent-500);
     text-decoration: underline;
     text-underline-offset: 3px;
