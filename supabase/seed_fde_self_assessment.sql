@@ -19,7 +19,7 @@ insert into public.articles (locale, slug, title, excerpt, body_md, status, publ
 values
   ('en', $q$forward-deployed-engineer-self-assessment$q$, $q$The Forward Deployed Engineer: a self-assessment for the AI era$q$, $q$Score yourself on the role that's quietly becoming the most valuable seat in software, then find the one gap to close first.$q$, $body$By the end of this you'll have done three things: scored yourself 1 to 5 on the 8 capabilities that make up a Forward Deployed Engineer, named your single biggest gap, and walked out with a 90-day plan to close it. No theory you can't act on the same afternoon.
 
-I run delivery for a unit of 100+ engineers, and I keep a small AI lab on the side to test what's coming before it hits corporate scale. From both seats I've watched the same thing happen this year: the job that pays and matters most stopped being "the person who can build it." Let me show you what replaced it, and how close you already are.
+I run delivery for a unit of 100+ engineers, and I pilot what's coming with a small group before it goes out to the whole unit. From both seats I've watched the same thing happen this year: the job that pays and matters most stopped being "the person who can build it." Let me show you what replaced it, and how close you already are.
 
 ## What a Forward Deployed Engineer actually is
 
@@ -161,7 +161,7 @@ insert into public.articles (locale, slug, title, excerpt, body_md, status, publ
 values
   ('vi', $q$forward-deployed-engineer-self-assessment$q$, $q$Forward Deployed Engineer: bài tự chấm điểm cho thời đại AI$q$, $q$Tự chấm mình trên cái vai trò đang lặng lẽ trở thành chỗ ngồi giá trị nhất trong ngành phần mềm, rồi tìm ra đúng một lỗ hổng để lấp trước.$q$, $body$Đọc xong bài này bạn sẽ làm được 3 việc: tự chấm 1 đến 5 trên 8 năng lực tạo nên một Forward Deployed Engineer, gọi tên được lỗ hổng lớn nhất của mình, và cầm về một kế hoạch 90 ngày để lấp nó. Không có lý thuyết nào mà bạn không bắt tay làm được ngay chiều nay.
 
-Tôi quản lý delivery cho một đơn vị hơn 100 kỹ sư, và giữ thêm một lab AI nhỏ bên cạnh để thử nghiệm những thứ sắp tới trước khi đưa vào quy mô doanh nghiệp. Từ cả hai ghế đó, năm nay tôi thấy cùng một chuyện: vị trí trả lương cao và quan trọng nhất không còn là "người có thể build ra nó" nữa. Để tôi chỉ cho bạn thứ đã thay thế nó, và bạn đang đứng gần đích tới mức nào.
+Tôi quản lý delivery cho một đơn vị hơn 100 kỹ sư, và thường cho một nhóm nhỏ thử trước những thứ sắp tới rồi mới đưa ra toàn đơn vị. Từ cả hai ghế đó, năm nay tôi thấy cùng một chuyện: vị trí trả lương cao và quan trọng nhất không còn là "người có thể build ra nó" nữa. Để tôi chỉ cho bạn thứ đã thay thế nó, và bạn đang đứng gần đích tới mức nào.
 
 ## Forward Deployed Engineer thực ra là ai
 
