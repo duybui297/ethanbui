@@ -1,7 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
-import { Link } from '@/lib/i18n/routing';
-import { Button } from '@/components/ui/button';
 
 export const revalidate = 3600;
 
@@ -94,16 +92,6 @@ export default async function AboutPage({
         </ul>
       </section>
 
-      <section className="mt-20 rounded-[var(--radius-lg)] border border-border p-8 text-center">
-        <h2 className="text-xl font-semibold tracking-tight text-text-1">
-          {t('ctaTitle')}
-        </h2>
-        <div className="mt-5">
-          <Button asChild>
-            <Link href="/contact">{t('ctaButton')} →</Link>
-          </Button>
-        </div>
-      </section>
     </article>
   );
 }

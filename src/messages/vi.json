@@ -70,7 +70,7 @@
   },
   "about": {
     "title": "Giới thiệu",
-    "intro": "Xin chào, tôi là Ethan.\n\nTôi viết về cách các team phần mềm dùng AI thật trong công việc. Không phải bản keynote. Bản sáng thứ Hai.\n\nSite có ghi chép ngắn mỗi tuần, bài dài theo series, và vài công cụ miễn phí bạn dùng được ngay.\n\nMuốn trao đổi, đặt workshop, hoặc mời nói chuyện thì form liên hệ là cách nhanh nhất.",
+    "intro": "Xin chào, tôi là Ethan.\n\nTôi viết về cách các team phần mềm dùng AI thật trong công việc. Không phải bản keynote. Bản sáng thứ Hai.\n\nSite có ghi chép ngắn mỗi tuần, bài dài theo series, và vài công cụ miễn phí bạn dùng được ngay.\n\nMuốn trao đổi thì form liên hệ là cách nhanh nhất.",
     "pillarsTitle": "Tôi viết về gì",
     "pillarsP1Title": "AI SOPs trong delivery",
     "pillarsP1Body": "Nhiều team coi AI là productivity hack cá nhân. Giá trị thật sự đến khi nó trở thành SOP của cả team: cách review code, cách viết ticket, cách chạy standup, cách test. Tôi tài liệu hóa những cái thật sự dùng được.",

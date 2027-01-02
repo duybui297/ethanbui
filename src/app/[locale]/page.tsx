@@ -155,19 +155,6 @@ export default async function HomePage({
         <SubscribeBlock />
       </section>
 
-      {/* Contact CTA */}
-      <section className="mx-auto max-w-[1200px] px-6 pb-24 lg:px-10 lg:pb-32">
-        <div className="rounded-[var(--radius-lg)] border border-border p-10 text-center">
-          <h2 className="text-xl font-semibold tracking-tight text-text-1">
-            {t('contactCtaTitle')}
-          </h2>
-          <div className="mt-5">
-            <Button asChild>
-              <Link href="/contact">{t('contactCtaButton')} →</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

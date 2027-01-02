@@ -70,7 +70,7 @@
   },
   "about": {
     "title": "About",
-    "intro": "Hi, I'm Ethan.\n\nI write about how software teams actually use AI in their work. Not the keynote version. The Monday-morning version.\n\nThe site has short weekly field notes, longer essays in series, and a few free tools you can use right away.\n\nIf you want to compare notes, book a workshop, or invite me to speak, the contact form is the fastest way in.",
+    "intro": "Hi, I'm Ethan.\n\nI write about how software teams actually use AI in their work. Not the keynote version. The Monday-morning version.\n\nThe site has short weekly field notes, longer essays in series, and a few free tools you can use right away.\n\nWant to talk? The contact form is the fastest way.",
     "pillarsTitle": "What I write about",
     "pillarsP1Title": "AI SOPs in delivery",
     "pillarsP1Body": "Most teams treat AI as a personal productivity hack. The real payoff shows up when it becomes a team SOP: how we review code, how we write tickets, how we run standups, how we test. I document the ones that actually hold up.",
